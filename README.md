@@ -45,13 +45,13 @@ erDiagram
 
 ## ⚙️ Instalasi
 
-Repo ini berisi **backend** (Laravel 12 REST API, prefix `/api/v1`). Frontend ada di repo terpisah: [Capstone_Frontend_Kelompok14](https://github.com/Randy-ano/Capstone_Frontend_Kelompok14).
+Repo ini berisi **backend** (Laravel 12 REST API, prefix `/api/v1`). Frontend ada di repo terpisah: [Capstone_Frontend_Kelompok14](https://github.com/Capstone-Kelompok14/Capstone_Frontend_Kelompok14).
 Panduan lengkap (software, Laragon, masalah umum, aturan tim): **[SETUP.md](SETUP.md)**.
 
 Prasyarat: PHP ≥ 8.2, Composer 2, MySQL 8 (Laragon) dengan database `intellisys_talent_hub` (utf8mb4).
 
 ```bash
-git clone https://github.com/Randy-ano/Capstone_Backend_Kelompok14.git
+git clone https://github.com/Capstone-Kelompok14/Capstone_Backend_Kelompok14.git
 cd Capstone_Backend_Kelompok14
 composer install
 copy .env.example .env
@@ -128,6 +128,6 @@ Spesifikasi backend: [BACKEND_SPEC.md](BACKEND_SPEC.md) · keputusan di luar spe
 | Randy Abraham Pythagoras Hutasoit | Frontend Developer |
 | Junhaikal Syahwana  | UI/UX Designer |
 
-<a href="https://github.com/Randy-ano/Capstone_Backend_Kelompok14/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Randy-ano/Capstone_Backend_Kelompok14" alt="Contributors" />
+<a href="https://github.com/Capstone-Kelompok14/Capstone_Backend_Kelompok14/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Capstone-Kelompok14/Capstone_Backend_Kelompok14" alt="Contributors" />
 </a>

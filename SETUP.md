@@ -39,7 +39,7 @@ git config --global user.email "email-github-kamu@gmail.com"
 Belum pernah clone:
 
 ```
-git clone https://github.com/Randy-ano/Capstone_Backend_Kelompok14.git
+git clone https://github.com/Capstone-Kelompok14/Capstone_Backend_Kelompok14.git
 cd Capstone_Backend_Kelompok14
 ```
 
@@ -106,7 +106,7 @@ Untuk notifikasi email & pengingat harian jalankan juga `php artisan queue:work`
 Frontend ada di **repo terpisah**. Clone ke folder lain, **bukan** di dalam folder repo backend. Lalu di terminal kedua (backend tetap berjalan):
 
 ```
-git clone https://github.com/Randy-ano/Capstone_Frontend_Kelompok14.git
+git clone https://github.com/Capstone-Kelompok14/Capstone_Frontend_Kelompok14.git
 cd Capstone_Frontend_Kelompok14
 npm install
 npm run dev
@@ -137,7 +137,7 @@ git checkout -b fitur/nama-singkat
 ```
 
 - Nama branch: `<jenis>/<nama-singkat>`, contoh `fitur/profil-talent`, `perbaikan/login-error`.
-- Format pesan commit: `<jenis>: <deskripsi singkat dalam Bahasa Indonesia>`, contoh `fitur: endpoint profil talent`. Jangan pakai kode Jira (`SCRUM-xx`).
+- Format pesan commit: `SCRUM-<nomor> <jenis>: <deskripsi singkat dalam Bahasa Indonesia>`, contoh `SCRUM-8 fitur: endpoint profil talent`. Nama branch `<jenis>/SCRUM-<nomor>-<nama-singkat>`, judul PR diawali kode Jira. Pakai kode tiket utama, bukan subtask testing (white box/black box).
 
 | Jenis | Dipakai saat | Contoh |
 |---|---|---|
