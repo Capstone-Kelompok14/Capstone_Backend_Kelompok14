@@ -9,6 +9,7 @@ use App\Jobs\KirimEmailNotifikasi;
 use App\Models\JobRequirement;
 use App\Models\Notifikasi;
 use App\Models\User;
+use App\Support\AlamatEmail;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -53,6 +54,8 @@ class NotifikasiService
 
     /**
      * Kanal sistem langsung terkirim; kanal email masuk antrean.
+     * Penerima dengan domain uji (.test, .example, .invalid, .localhost) tidak dikirimi email: notifikasi dialihkan
+     * ke kanal sistem sehingga tetap tampil di lonceng.
      *
      * Dengan QUEUE_CONNECTION=sync (produksi Railway) job dijalankan saat itu juga dan kegagalannya dilempar ulang.
      * Kegagalan kirim email tidak boleh menggagalkan proses yang memicunya (mis. pengingat ke penerima lain):
@@ -60,6 +63,12 @@ class NotifikasiService
      */
     public function proses(Notifikasi $notifikasi): void
     {
+        if ($notifikasi->kanal === KanalNotifikasi::Email && ! AlamatEmail::bisaDikirim($notifikasi->penerima?->email)) {
+            $notifikasi->alihkanKeSistem();
+
+            return;
+        }
+
         if ($notifikasi->kanal === KanalNotifikasi::Email) {
             try {
                 KirimEmailNotifikasi::dispatch($notifikasi);

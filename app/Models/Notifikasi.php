@@ -41,6 +41,15 @@ class Notifikasi extends Model
         ];
     }
 
+    /**
+     * Email tidak dikirim (penerima ber-domain uji, lihat AlamatEmail): notifikasi tetap tampil di lonceng
+     * sebagai kanal sistem yang sudah terkirim.
+     */
+    public function alihkanKeSistem(): void
+    {
+        $this->update(['kanal' => KanalNotifikasi::Sistem, 'status_pengiriman' => StatusPengiriman::Terkirim]);
+    }
+
     public function penerima(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user_penerima', 'id_user');

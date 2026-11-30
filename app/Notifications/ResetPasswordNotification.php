@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use App\Support\AlamatEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -13,10 +14,10 @@ class ResetPasswordNotification extends Notification
 {
     public function __construct(public readonly string $token) {}
 
-    /** @return list<string> */
+    /** @return list<string> Kosong untuk alamat domain uji (.test dsb.): tidak ada email yang dikirim. */
     public function via(User $notifiable): array
     {
-        return ['mail'];
+        return AlamatEmail::bisaDikirim($notifiable->email) ? ['mail'] : [];
     }
 
     public function url(User $notifiable): string
